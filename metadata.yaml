@@ -1,6 +1,5 @@
 homepage: "https://nodbar.com"
-documentation: "https://nodbar.com/docs/google-tag-manager"
+documentation: "https://github.com/brunolca/nodbar-gtm-template#readme"
 versions:
-  # Le SHA du commit qui publie le modèle dans le dépôt public, à ajouter à chaque version.
   - sha: 8f18a373965dc65ee589a7e88045ae7e58fef728
     changeNotes: Initial release.

@@ -1,0 +1,20 @@
+name: Sync released Nodbar template
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 * * * *'
+permissions:
+  contents: write
+concurrency: nodbar-gallery-sync
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and check the published template without executing it
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 30 --max-filesize 1048576 \
+            https://app.nodbar.com/integrations/nodbar-gtm.tpl -o "$RUNNER_TEMP/nodbar.tpl"
+          python3 .github/sync.py "$RUNNER_TEMP/nodbar.tpl"
